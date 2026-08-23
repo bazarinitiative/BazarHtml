@@ -13,8 +13,13 @@ export async function getBazarData(url_path: string, request_data: any) {
         }
     }
 
-    var ret = await axios(config as any)
-    return ret.data as ApiResponse;
+    try {
+        var ret = await axios(config as any)
+        return ret.data as ApiResponse;
+    } catch (ex) {
+        //normalize network/5xx errors so callers never hit unhandled rejection
+        return { success: false, msg: 'network fail: ' + (ex as Error).message, data: null } as ApiResponse;
+    }
 }
 
 export async function postBazarData(url_path: string, request_data: any) {
@@ -29,6 +34,10 @@ export async function postBazarData(url_path: string, request_data: any) {
         },
     }
 
-    var ret = await axios(config as any)
-    return ret.data as ApiResponse;
+    try {
+        var ret = await axios(config as any)
+        return ret.data as ApiResponse;
+    } catch (ex) {
+        return { success: false, msg: 'network fail: ' + (ex as Error).message, data: null } as ApiResponse;
+    }
 }

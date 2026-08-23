@@ -117,16 +117,12 @@ export class ProfileSelf extends Component<PropsType, StateType> {
     }
 
     async closeModalSave() {
-        this.setState({
-            isShowModal: false
-        });
-
         var identityObj = getIdentity();
         if (identityObj == null) {
             return;
         }
 
-        removeLocalUser(identityObj.userID);
+        //save to server first; only close modal and drop cache after success, otherwise user edits are lost
         var userName = this.userNameCtl.value;
         var bio = this.bioCtl.value;
         var website = this.websiteCtl.value;
@@ -146,6 +142,11 @@ export class ProfileSelf extends Component<PropsType, StateType> {
                 return;
             }
         }
+
+        removeLocalUser(identityObj.userID);
+        this.setState({
+            isShowModal: false
+        });
 
         this.refreshUser();
 

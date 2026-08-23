@@ -16,7 +16,8 @@ export class SearchCom extends Component<PropsType, StateType> {
     input: any;
 
     async setInput(wd: string) {
-        this.input.value = decodeURI(wd)
+        //wd is already decoded by getUrlParameter; decode again throws URIError on '%'
+        this.input.value = wd
     }
 
     async focus() {
@@ -31,12 +32,12 @@ export class SearchCom extends Component<PropsType, StateType> {
         var catalog = getUrlParameter('catalog');
         var cata = '';
         if (catalog.length > 0) {
-            cata = `&catalog=${catalog}`;
+            cata = `&catalog=${encodeURIComponent(catalog)}`;
         }
         if (newcata.length > 0) {
-            cata = `&catalog=${newcata}`;
+            cata = `&catalog=${encodeURIComponent(newcata)}`;
         }
-        var url = '/search?wd=' + this.input.value + cata
+        var url = '/search?wd=' + encodeURIComponent(this.input.value) + cata
         goURL(url, this.props.refreshMainCourse);
     }
 

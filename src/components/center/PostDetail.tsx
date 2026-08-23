@@ -2,7 +2,6 @@ import { Component } from 'react';
 import { ApiResponse } from '../../api/impl/ApiResponse';
 import { getPostDetail } from '../../api/impl/postdetail';
 import { Identity } from '../../facade/entity';
-import { randomString } from '../../utils/encryption';
 // import { logger } from '../../utils/logger';
 import { Post } from './Post';
 
@@ -13,7 +12,6 @@ type PropsType = {
 }
 
 type StateType = {
-    key: string | null,
     resp: ApiResponse | null
 }
 
@@ -22,7 +20,6 @@ export class PostDetail extends Component<PropsType, StateType> {
     constructor(props: PropsType) {
         super(props);
         this.state = {
-            key: null,
             resp: null
         };
     }
@@ -34,7 +31,6 @@ export class PostDetail extends Component<PropsType, StateType> {
     async refreshPage() {
         var resp = await this.getData();
         this.setState({
-            key: randomString(10),
             resp: resp
         });
     }
@@ -66,7 +62,7 @@ export class PostDetail extends Component<PropsType, StateType> {
         let parent = null;
         if (parentPostM != null) {
             parent = <Post
-                key={randomString(10)}
+                key={parentPostM.post.postID}
                 postDto={parentPostM}
                 refreshMainCourse={this.props.refreshMainCourse}
             />
@@ -75,7 +71,7 @@ export class PostDetail extends Component<PropsType, StateType> {
         let thread = null;
         if (topPostM != null) {
             thread = <Post
-                key={randomString(10)}
+                key={topPostM.post.postID}
                 postDto={topPostM}
                 refreshMainCourse={this.props.refreshMainCourse}
             />;
@@ -89,7 +85,7 @@ export class PostDetail extends Component<PropsType, StateType> {
                 {thread}
                 {parent}
                 <Post
-                    key={randomString(10)}
+                    key={curPostM.post.postID}
                     postDto={curPostM}
                     refreshMainCourse={this.props.refreshMainCourse}
                     boldConent={true}
@@ -101,7 +97,7 @@ export class PostDetail extends Component<PropsType, StateType> {
                             {
                                 Object
                                     .keys(replies)
-                                    .map(key => <Post key={randomString(10)}
+                                    .map(key => <Post key={replies[key].post.postID}
                                         postDto={replies[key]}
                                         refreshMainCourse={this.props.refreshMainCourse}
                                     />)

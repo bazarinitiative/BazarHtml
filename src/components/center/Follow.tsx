@@ -32,6 +32,16 @@ export class Follow extends Component<PropsType, StateType> {
     }
 
     async componentDidMount() {
+        await this.loadData();
+    }
+
+    async componentDidUpdate(prevProps: PropsType) {
+        if (prevProps.userID !== this.props.userID || prevProps.showfollowers !== this.props.showfollowers) {
+            await this.loadData();
+        }
+    }
+
+    async loadData() {
         var userID = this.props.userID;
         if (this.props.showfollowers) {
             var ret = await getFollowers(userID, 0, 20);

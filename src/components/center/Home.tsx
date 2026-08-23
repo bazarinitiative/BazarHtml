@@ -61,6 +61,12 @@ export class Home extends Component<PropsType, StateType> {
         })
     }
 
+    closeMenu() {
+        this.setState({
+            openMenu: false
+        })
+    }
+
     async getHomelineData(userID: string, page: number, pageSize: number) {
         if (!this.props.identityObj) {
             return
@@ -102,6 +108,7 @@ export class Home extends Component<PropsType, StateType> {
                                 vertical: 'bottom',
                                 horizontal: 'left'
                             }}
+                            onClose={this.closeMenu.bind(this)}
                         >
                             <HomeMenu
                                 identityObj={this.props.identityObj}

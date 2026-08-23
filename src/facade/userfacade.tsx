@@ -65,14 +65,16 @@ export function switchToIdentity(userID: string): true | string {
         return 'fail to find userID'
     }
     var to = ay[idx]
-    ay.splice(idx, 1)
-    saveIdentity(to)
 
+    //do all validation before any state change, otherwise a failure here corrupts the account list
     var curuser = cur.userID
     var idx2 = ay.findIndex(x => x.userID === curuser);
     if (idx2 !== -1) {
         return 'dup user found'
     }
+
+    ay.splice(idx, 1)
+    saveIdentity(to)
     ay.push(cur)
     saveExtendIdentity(ay)
     return true

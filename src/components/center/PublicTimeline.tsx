@@ -56,12 +56,12 @@ export class PublicTimeline extends Component<PropsType, StateType> {
         this.setState({
             onMenu: false
         })
-        window.location.reload();
     }
 
     useLang(lang: string) {
         saveFilterLang(lang)
         this.closeMenu();
+        window.location.reload();
     }
 
     render() {

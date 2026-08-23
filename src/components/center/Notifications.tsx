@@ -36,10 +36,20 @@ export class Notifications extends Component<PropsType, StateType> {
         };
     }
 
+    onScrollBound: any;
+
     async componentDidMount() {
         await this.fetchData();
 
-        window.onscroll = this.onScroll.bind(this)
+        this.onScrollBound = this.onScroll.bind(this);
+        window.onscroll = this.onScrollBound;
+    }
+
+    componentWillUnmount() {
+        //avoid firing requests on unmounted instance, and don't break other components that share window.onscroll
+        if (window.onscroll === this.onScrollBound) {
+            window.onscroll = null;
+        }
     }
 
     async onScroll() {

@@ -68,7 +68,6 @@ export class Post extends Component<PropsType, StateType> {
 
     componentDidMount() {
         this.updateUser();
-
         // const picker = new EmojiButton({
         //     emojiSize: '20px',
         //     // style: 'twemoji'
@@ -88,6 +87,12 @@ export class Post extends Component<PropsType, StateType> {
         //     });
         //     trigger.addEventListener('click', () => picker.togglePicker(trigger));
         // }
+    }
+
+    componentDidUpdate(prevProps: PropsType) {
+        if (prevProps.postDto !== this.props.postDto || prevProps.postDto.post.postID !== this.props.postDto.post.postID) {
+            this.updateUser();
+        }
     }
 
     getInitUser(userID: string) {
@@ -291,7 +296,7 @@ export class Post extends Component<PropsType, StateType> {
 
         var identityObj = getIdentity();
         if (identityObj == null) {
-            return;
+            return null;
         }
         var deletebtn;
         if (identityObj.userID === userDto?.userID) {
