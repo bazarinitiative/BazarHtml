@@ -1,4 +1,4 @@
-import { MenuItem } from '@material-ui/core';
+import { MenuItem } from '@mui/material';
 import React, { Component } from 'react';
 import { AiOutlineCheck, AiOutlineClose } from 'react-icons/ai';
 import '../../App.css';

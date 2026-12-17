@@ -7,7 +7,7 @@ import { randomString } from '../../utils/encryption';
 import { getIdentity } from '../../utils/identity-storage';
 import { logger } from '../../utils/logger';
 import { ChannelUnit } from './ChannelUnit';
-import PlaylistAddIcon from '@material-ui/icons/PlaylistAdd';
+import PlaylistAddIcon from '@mui/icons-material/PlaylistAdd';
 import { AiOutlineClose } from 'react-icons/ai';
 import { UserDto } from '../../facade/entity';
 import { getUserDto } from '../../facade/userfacade';

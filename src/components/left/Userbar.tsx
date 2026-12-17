@@ -3,7 +3,7 @@ import '../../App.css';
 import './userbar.css'
 import { Identity, UserDto } from '../../facade/entity';
 import { getUserDto, getUserImgUrl } from '../../facade/userfacade';
-import { Menu } from '@material-ui/core';
+import { Menu } from '@mui/material';
 import { handleLogout } from '../../utils/bazar-utils';
 import Modal from 'react-modal'
 import { UserbarAddAccount } from './UserbarAddAccount';

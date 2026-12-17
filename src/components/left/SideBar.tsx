@@ -2,27 +2,27 @@
 import { Component } from "react";
 import "./sidebar.css";
 import SidebarLink from "./SidebarLink";
-import HomeIcon from "@material-ui/icons/Home";
-import SearchIcon from "@material-ui/icons/Search";
-import NotificationsNoneIcon from "@material-ui/icons/NotificationsNone";
-import ListAltIcon from "@material-ui/icons/ListAlt";
-import PublicIcon from '@material-ui/icons/Public';
-import ExploreIcon from '@material-ui/icons/Explore';
-import PermIdentityIcon from "@material-ui/icons/PermIdentity";
-import BookmarkBorderOutlinedIcon from '@material-ui/icons/BookmarkBorderOutlined';
-import ListAltOutlinedIcon from '@material-ui/icons/ListAltOutlined';
-import ChatOutlinedIcon from '@material-ui/icons/ChatOutlined';
-import OfflineBoltOutlinedIcon from '@material-ui/icons/OfflineBoltOutlined';
-import PostAddOutlinedIcon from '@material-ui/icons/PostAddOutlined';
-import CallMadeOutlinedIcon from '@material-ui/icons/CallMadeOutlined';
-import BarChartOutlinedIcon from '@material-ui/icons/BarChartOutlined';
-import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
-import HelpOutlineOutlinedIcon from '@material-ui/icons/HelpOutlineOutlined';
-import BrushOutlinedIcon from '@material-ui/icons/BrushOutlined';
-import AccessibilityNewOutlinedIcon from '@material-ui/icons/AccessibilityNewOutlined';
+import HomeIcon from "@mui/icons-material/Home";
+import SearchIcon from "@mui/icons-material/Search";
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
+import ListAltIcon from "@mui/icons-material/ListAlt";
+import PublicIcon from '@mui/icons-material/Public';
+import ExploreIcon from '@mui/icons-material/Explore';
+import PermIdentityIcon from "@mui/icons-material/PermIdentity";
+import BookmarkBorderOutlinedIcon from '@mui/icons-material/BookmarkBorderOutlined';
+import ListAltOutlinedIcon from '@mui/icons-material/ListAltOutlined';
+import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined';
+import OfflineBoltOutlinedIcon from '@mui/icons-material/OfflineBoltOutlined';
+import PostAddOutlinedIcon from '@mui/icons-material/PostAddOutlined';
+import CallMadeOutlinedIcon from '@mui/icons-material/CallMadeOutlined';
+import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
+import BrushOutlinedIcon from '@mui/icons-material/BrushOutlined';
+import AccessibilityNewOutlinedIcon from '@mui/icons-material/AccessibilityNewOutlined';
 
-import Menu from '@material-ui/core/Menu';
-import MenuItem from '@material-ui/core/MenuItem';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import { getIdentity } from "../../utils/identity-storage";
 
 const options = [

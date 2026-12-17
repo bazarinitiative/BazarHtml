@@ -1,4 +1,4 @@
-import { Menu, MenuItem } from '@material-ui/core';
+import { Menu, MenuItem } from '@mui/material';
 import React, { Component } from 'react';
 import { AiOutlineSetting } from 'react-icons/ai';
 import { getPublicTimeline } from '../../api/impl/timeline';

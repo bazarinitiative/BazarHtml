@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
-import HomeIcon from "@material-ui/icons/Home";
-import ExploreIcon from '@material-ui/icons/Explore';
-import PublicIcon from '@material-ui/icons/Public';
-import { Button } from '@material-ui/core';
-import SearchIcon from '@material-ui/icons/Search';
+import HomeIcon from "@mui/icons-material/Home";
+import ExploreIcon from '@mui/icons-material/Explore';
+import PublicIcon from '@mui/icons-material/Public';
+import { Button } from '@mui/material';
+import SearchIcon from '@mui/icons-material/Search';
 import '../App.css';
 import './BottomLine.css'
 import { goURL } from '../utils/bazar-utils';

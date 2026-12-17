@@ -1,4 +1,4 @@
-import { Button } from '@material-ui/core';
+import { Button } from '@mui/material';
 import React, { Component } from 'react';
 import { sendPost } from '../../api/impl/cmd/post'
 import { getIdentity } from '../../utils/identity-storage';

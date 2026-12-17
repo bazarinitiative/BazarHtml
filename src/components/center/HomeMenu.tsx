@@ -1,13 +1,13 @@
 import React, { Component } from 'react';
 import '../../App.css';
 import './home.css'
-import PermIdentityIcon from "@material-ui/icons/PermIdentity";
-import OfflineBoltOutlinedIcon from '@material-ui/icons/OfflineBoltOutlined';
-import PublicIcon from '@material-ui/icons/Public';
-import NotificationsNoneIcon from "@material-ui/icons/NotificationsNone";
-import ListAltIcon from "@material-ui/icons/ListAlt";
-import BookmarkBorderOutlinedIcon from '@material-ui/icons/BookmarkBorderOutlined';
-import { MenuItem } from '@material-ui/core';
+import PermIdentityIcon from "@mui/icons-material/PermIdentity";
+import OfflineBoltOutlinedIcon from '@mui/icons-material/OfflineBoltOutlined';
+import PublicIcon from '@mui/icons-material/Public';
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
+import ListAltIcon from "@mui/icons-material/ListAlt";
+import BookmarkBorderOutlinedIcon from '@mui/icons-material/BookmarkBorderOutlined';
+import { MenuItem } from '@mui/material';
 import { goURL, handleLogout } from '../../utils/bazar-utils';
 import { Identity, UserDto } from '../../facade/entity';
 import { getUserImgUrl } from '../../facade/userfacade';

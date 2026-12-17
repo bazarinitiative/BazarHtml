@@ -10,10 +10,10 @@ import { ProfileCenter } from "./ProfileCenter";
 import { ProfileTab } from "./ProfileTab";
 import './Profile.css'
 import '../../App.css'
-import { Menu, MenuItem } from '@material-ui/core';
-import ListAltIcon from "@material-ui/icons/ListAlt";
+import { Menu, MenuItem } from '@mui/material';
+import ListAltIcon from "@mui/icons-material/ListAlt";
 import { goURL } from "../../utils/bazar-utils";
-import PlaylistAddCheckIcon from '@material-ui/icons/PlaylistAddCheck';
+import PlaylistAddCheckIcon from '@mui/icons-material/PlaylistAddCheck';
 import Modal from 'react-modal';
 import { ChannelDto, getUserChannels } from "../../api/impl/getchannels";
 import { ChannelUnit } from "./ChannelUnit";
