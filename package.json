@@ -60,6 +60,7 @@
     ]
   },
   "devDependencies": {
+    "@types/async-lock": "^1.4.2",
     "@types/elliptic": "^6.4.14",
     "@types/node-emoji": "^1.8.1",
     "@types/react-modal": "^3.16.0",

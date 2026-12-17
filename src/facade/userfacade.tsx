@@ -2,10 +2,9 @@ import { getRemoteUserDto } from "../api/impl/userinfo";
 import { HOST_CONCIG } from "../bazar-config";
 import { getExtendIdentity, getIdentity, saveExtendIdentity, saveIdentity } from "../utils/identity-storage";
 import { getLocalUser, saveLocalUser } from "../utils/user-storage";
+import AsyncLock from "async-lock";
 import { UserDto } from "./entity";
 
-
-var AsyncLock = require('async-lock');
 var lock = new AsyncLock();
 
 /**

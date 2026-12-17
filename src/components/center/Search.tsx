@@ -8,6 +8,7 @@ import { logger } from '../../utils/logger';
 import { MightLikeUnit } from '../right/MightLikeUnit';
 import { SearchCom } from '../share/SearchCom';
 import { Post } from './Post';
+import AsyncLock from 'async-lock';
 
 type PropsType = {
     identityObj: Identity | null
@@ -24,7 +25,6 @@ type StateType = {
     hasMoreData: boolean,
 }
 
-var AsyncLock = require('async-lock');
 var lock = new AsyncLock();
 
 export class Search extends Component<PropsType, StateType> {

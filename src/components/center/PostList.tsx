@@ -4,6 +4,7 @@ import { Identity, PostDto } from '../../facade/entity';
 import { randomString } from '../../utils/encryption';
 import { logger } from '../../utils/logger';
 import { Post } from './Post';
+import AsyncLock from 'async-lock';
 
 interface GetPostDataFunc {
     (resourceID: string, page: number, size: number): Promise<ApiResponse | undefined>
@@ -30,7 +31,6 @@ type StateType = {
     hasMoreData: boolean,
 }
 
-var AsyncLock = require('async-lock');
 var lock = new AsyncLock();
 
 export class PostList extends Component<PropsType, StateType> {

@@ -6,6 +6,7 @@ import { getPrivateKey, randomString, signMessage } from '../../utils/encryption
 import { getIdentity } from '../../utils/identity-storage';
 import { logger } from '../../utils/logger';
 import { NotifyUnit } from './NotifyUnit';
+import AsyncLock from 'async-lock';
 
 type PropsType = {
     refreshMainCourse: any
@@ -19,7 +20,6 @@ type StateType = {
     hasMoreData: boolean,
 }
 
-var AsyncLock = require('async-lock');
 var lock = new AsyncLock();
 
 export class Notifications extends Component<PropsType, StateType> {
