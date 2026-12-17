@@ -28,11 +28,10 @@ export class ProfileTab extends Component<PropsType, StateType> {
             userID: "",
             tabPath: "",
         };
-
-        this.componentDidUpdate();
     }
 
     async componentDidMount() {
+        await this.refreshPage();
     }
 
     async componentDidUpdate() {
