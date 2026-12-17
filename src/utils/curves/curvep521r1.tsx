@@ -1,5 +1,5 @@
 
-import { bufferToBase64, base64ToBuffer, bufferToBase64a, bufferToBase62 } from "../encryption";
+import { base64ToBuffer, bufferToBase64a, bufferToBase62 } from "../encryption";
 import { AlgoType, BzKeyPair, ICurve, getKeyBuf, prefixBzPriv, prefixBzPub } from "./ICurve";
 
 const param521 = { name: "ECDSA", namedCurve: "P-521" };
@@ -10,14 +10,14 @@ const param521 = { name: "ECDSA", namedCurve: "P-521" };
  * @returns 
  */
 async function exportKey(key: CryptoKey | any) {
-    if (key.type == 'private') {
-        var buf = await crypto.subtle.exportKey(
+    if (key.type === 'private') {
+        const buf = await crypto.subtle.exportKey(
             'pkcs8',
             key
         );
         return bufferToBase62(buf as any);
-    } else if (key.type == 'public') {
-        var buf = await crypto.subtle.exportKey(
+    } else if (key.type === 'public') {
+        const buf = await crypto.subtle.exportKey(
             'spki',
             key
         );
@@ -53,7 +53,7 @@ export class curvep521r1 implements ICurve {
         var buf = getKeyBuf(privateKeyStr);
         var ckey = await crypto.subtle.importKey(
             'pkcs8',
-            buf,
+            buf as any,
             param521,
             true,
             ['sign']
@@ -69,7 +69,7 @@ export class curvep521r1 implements ICurve {
         var buf = getKeyBuf(privateKeyStr);
         var ckey = await crypto.subtle.importKey(
             'pkcs8',
-            buf,
+            buf as any,
             param521,
             true,
             ['sign']
@@ -90,7 +90,7 @@ export class curvep521r1 implements ICurve {
             throw new Error('unsupported public key, maybe need regulateKeyStr first');
         }
         var pubbuf = getKeyBuf(publicKeyStr);
-        var ckey = await crypto.subtle.importKey('spki', pubbuf, param521, true, ['verify']);
+        var ckey = await crypto.subtle.importKey('spki', pubbuf as any, param521, true, ['verify']);
         let enc = new TextEncoder();
         let encoded = enc.encode(message);
         var sigbuf = base64ToBuffer(signature);

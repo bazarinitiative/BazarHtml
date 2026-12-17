@@ -246,14 +246,14 @@ export function base62ToBuffer(str: string) {
 // Convert a hex string to a byte array
 export function hexToBytes(hexString: string) {
     if (hexString.length % 2 !== 0) {
-        throw "Invalid hexString";
+        throw new Error("Invalid hexString");
     }
     var arrayBuffer = new Uint8Array(hexString.length / 2);
     for (var i = 0; i < hexString.length; i += 2) {
         var sub = '0x' + hexString.substring(i, i + 2);
         var byteValue = parseInt(sub, 16);
         if (isNaN(byteValue)) {
-            throw "Invalid hexString";
+            throw new Error("Invalid hexString");
         }
         arrayBuffer[i / 2] = byteValue;
     }

@@ -1,6 +1,6 @@
 import { BzKeyPair, ICurve } from "./ICurve";
 
-class curveed448 implements ICurve {
+export class curveed448 implements ICurve {
     generateKeyPair(): Promise<BzKeyPair> {
         throw new Error("Method not implemented.");
     }

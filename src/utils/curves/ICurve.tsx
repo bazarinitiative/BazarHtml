@@ -35,8 +35,8 @@ export function regulateKeyStr(keyStr: string): string {
         ret = prefixBzPriv + AlgoType.secp521r1 + ns;
     } else if (keyStr.startsWith('MIG')) {
         //old public keyStr
-		var ns = bufferToBase62(base64ToBuffer(keyStr));
-        ret = prefixBzPub + AlgoType.secp521r1 + ns;
+		var ns2 = bufferToBase62(base64ToBuffer(keyStr));
+        ret = prefixBzPub + AlgoType.secp521r1 + ns2;
     } else if (keyStr.startsWith(prefixBzPriv) || keyStr.startsWith(prefixBzPub)) {
         ret = keyStr;
     } else {
@@ -51,15 +51,16 @@ export function regulateKeyStr(keyStr: string): string {
  * @returns 
  */
 export function getKeyBuf(keyStr: string): Uint8Array {
+    var prefix = '';
     if (keyStr.startsWith(prefixBzPriv)) {
-        var sub = keyStr.substring(prefixBzPriv.length + 1);
-        return base62ToBuffer(sub);
+        prefix = prefixBzPriv;
     } else if (keyStr.startsWith(prefixBzPub)) {
-        var sub = keyStr.substring(prefixBzPub.length + 1);
-        return base62ToBuffer(sub);
+        prefix = prefixBzPub;
     } else {
         throw new Error('unsupported keyStr: ' + keyStr);
     }
+    var sub = keyStr.substring(prefix.length + 1);
+    return base62ToBuffer(sub);
 }
 
 /**

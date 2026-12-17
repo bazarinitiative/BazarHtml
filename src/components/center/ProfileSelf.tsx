@@ -11,7 +11,6 @@ import { compressImg } from '../../utils/image';
 import { Identity, UserDto } from '../../facade/entity';
 import { randomInt } from '../../utils/encryption'
 import { getUserProfile } from '../../api/impl/userprofile';
-import { HOST_CONCIG } from '../../bazar-config';
 import '../../App.css'
 import { ProfileCenter } from './ProfileCenter';
 import { ProfileTab } from './ProfileTab';
@@ -37,16 +36,6 @@ const customStyles = {
         right: 'auto',
         bottom: 'auto',
         marginRight: '-40%',
-        transform: 'translate(-50%, -50%)',
-    },
-};
-
-const customStyles3 = {
-    content: {
-        top: '50%',
-        left: '50%',
-        right: 'auto',
-        bottom: 'auto',
         transform: 'translate(-50%, -50%)',
     },
 };
@@ -238,8 +227,6 @@ export class ProfileSelf extends Component<PropsType, StateType> {
         var stat = this.state.profile.userStatistic;
 
         Modal.setAppElement("#root");
-
-        var realnameurl = HOST_CONCIG.realname
 
         // var s1 = 'UserID: ' + identityObj.userID + '\n';
         // var s2 = 'PublicKey: ' + identityObj.publicKey + '\n';
